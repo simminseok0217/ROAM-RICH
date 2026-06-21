@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>맞춤형 로컬 여행 가이드 & 스마트 자산 관리사</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="background-effects">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <main class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="emoji">✈️</span>
+        <h1>ROAM &amp; RICH</h1>
+      </div>
+      <p class="subtitle">대한민국 최고의 로컬 여행 맞춤 가이드 &amp; 스마트 자산 관리 솔루션</p>
+    </header>
+
+    <!-- Main Grid -->
+    <div class="main-grid">
+      <!-- Input Section (Left) -->
+      <section class="card input-section">
+        <h2 class="section-title">🧭 나만의 여행 설계기</h2>
+        <form id="planner-form">
+          
+          <!-- Destination -->
+          <div class="form-group">
+            <label class="group-label">1. 어디로 떠나고 싶으신가요?</label>
+            <div class="grid-options col-3">
+              <label class="option-card">
+                <input type="radio" name="destination" value="seoul" checked>
+                <div class="card-content">
+                  <span class="icon">🗼</span>
+                  <span class="title">서울</span>
+                </div>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="destination" value="busan">
+                <div class="card-content">
+                  <span class="icon">🌊</span>
+                  <span class="title">부산</span>
+                </div>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="destination" value="jeju">
+                <div class="card-content">
+                  <span class="icon">🌴</span>
+                  <span class="title">제주도</span>
+                </div>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="destination" value="gangneung">
+                <div class="card-content">
+                  <span class="icon">🌲</span>
+                  <span class="title">강릉</span>
+                </div>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="destination" value="gyeongju">
+                <div class="card-content">
+                  <span class="icon">🌸</span>
+                  <span class="title">경주</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Duration -->
+          <div class="form-group">
+            <label class="group-label" for="duration-select">2. 여행 기간은 며칠인가요?</label>
+            <div class="duration-slider-container">
+              <div class="slider-labels">
+                <span class="label-step" data-val="2">1박 2일</span>
+                <span class="label-step active" data-val="3">2박 3일</span>
+                <span class="label-step" data-val="4">3박 4일</span>
+              </div>
+              <input type="range" id="duration-range" min="2" max="4" value="3" step="1">
+            </div>
+          </div>
+
+          <!-- Companions -->
+          <div class="form-group">
+            <label class="group-label">3. 누구와 함께 동행하시나요?</label>
+            <div class="grid-options col-2">
+              <label class="option-card">
+                <input type="radio" name="companion" value="solo" checked>
+                <div class="card-content">
+                  <span class="icon">🚶</span>
+                  <span class="title">혼자 (솔로)</span>
+                </div>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="companion" value="couple">
+                <div class="card-content">
+                  <span class="icon">💑</span>
+                  <span class="title">연인과 함께</span>
+                </div>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="companion" value="friends">
+                <div class="card-content">
+                  <span class="icon">👯</span>
+                  <span class="title">친구들과 함께</span>
+                </div>
+              </label>
+              <label class="option-card">
+                <input type="radio" name="companion" value="family">
+                <div class="card-content">
+                  <span class="icon">👴</span>
+                  <span class="title">부모님/가족</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Travel Style -->
+          <div class="form-group">
+            <label class="group-label">4. 어떤 스타일의 여행을 선호하시나요?</label>
+            <div class="style-list">
+              <label class="style-option">
+                <input type="radio" name="style" value="luxury" checked>
+                <div class="style-content">
+                  <span class="emoji">🧘‍♀️</span>
+                  <div class="text-group">
+                    <span class="style-title">호캉스·쉼표형</span>
+                    <span class="style-desc">이동 최소화, 5성급 숙소, 고급 식단 및 웰니스 스파 중심</span>
+                  </div>
+                </div>
+              </label>
+              <label class="style-option">
+                <input type="radio" name="style" value="budget">
+                <div class="style-content">
+                  <span class="emoji">💸</span>
+                  <div class="text-group">
+                    <span class="style-title">가성비·알뜰신잡형</span>
+                    <span class="style-desc">한정된 예산 내 최고 효율, 가성비 맛집, 대중교통 중심</span>
+                  </div>
+                </div>
+              </label>
+              <label class="style-option">
+                <input type="radio" name="style" value="active">
+                <div class="style-content">
+                  <span class="emoji">🏃‍♂️</span>
+                  <div class="text-group">
+                    <span class="style-title">열정·대장정형</span>
+                    <span class="style-desc">아침부터 밤까지 꽉 찬 랜드마크 도장 깨기와 강한 활동성</span>
+                  </div>
+                </div>
+              </label>
+              <label class="style-option">
+                <input type="radio" name="style" value="instagram">
+                <div class="style-content">
+                  <span class="emoji">📸</span>
+                  <div class="text-group">
+                    <span class="style-title">인스타·감성샷형</span>
+                    <span class="style-desc">소셜 미디어 핫플레이스 카페, 뷰 포인트, 예쁜 감성 숙소</span>
+                  </div>
+                </div>
+              </label>
+              <label class="style-option">
+                <input type="radio" name="style" value="foodie">
+                <div class="style-content">
+                  <span class="emoji">🍳</span>
+                  <div class="text-group">
+                    <span class="style-title">로컬·식도락형</span>
+                    <span class="style-desc">관광지 주변보다 현지인 노포, 야시장, 숨겨진 미식 투어</span>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn btn-primary btn-block">
+            <span>✨ 분석 및 예산 포트폴리오 생성</span>
+            <div class="btn-glow"></div>
+          </button>
+        </form>
+      </section>
+
+      <!-- Output Section (Right) -->
+      <section class="card output-section empty-state" id="output-wrapper">
+        
+        <!-- Default Screen -->
+        <div class="output-placeholder" id="placeholder-screen">
+          <div class="placeholder-icon">🔮</div>
+          <h3>나만의 여행 플랜이 이곳에 나타납니다.</h3>
+          <p>왼쪽에서 옵션을 입력하고 생성 버튼을 누르면 실시간 최적 경로와 자산 분석 시뮬레이션이 진행됩니다.</p>
+        </div>
+
+        <!-- Loading Screen -->
+        <div class="output-loader hidden" id="loader-screen">
+          <div class="spinner-container">
+            <div class="pulse-ring"></div>
+            <div class="spinner"></div>
+          </div>
+          <h3 id="loader-text">AI 분석 엔진 가동 중...</h3>
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar-indicator"></div>
+          </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="output-result hidden" id="result-screen">
+          <!-- Summary Header -->
+          <div class="result-header">
+            <div class="result-meta">
+              <span class="badge" id="badge-dest-style">서울 · 호캉스·쉼표형</span>
+              <h2 id="result-title">나만을 위한 2박 3일 힐링 포트폴리오</h2>
+              <p id="badge-companion-info" class="companion-desc-text">동행인 구성 정보</p>
+            </div>
+            <div class="result-total-cost">
+              <span class="cost-label">총 예산 산출액</span>
+              <span class="cost-value" id="result-total-value">0원</span>
+            </div>
+          </div>
+
+          <!-- Tab Selector -->
+          <div class="tab-bar">
+            <button class="tab-btn active" data-tab="itinerary">🗺️ 여행 일정</button>
+            <button class="tab-btn" data-tab="budget">📊 예산 산출서</button>
+            <button class="tab-btn" data-tab="tips">💳 자산 관리 팁</button>
+          </div>
+
+          <!-- Tab Panels -->
+          <div class="tab-content">
+            
+            <!-- Panel 1: Itinerary -->
+            <div class="tab-panel active" id="panel-itinerary">
+              <div class="timeline" id="itinerary-timeline">
+                <!-- Days and spots injected dynamically -->
+              </div>
+            </div>
+
+            <!-- Panel 2: Budget -->
+            <div class="tab-panel" id="panel-budget">
+              <!-- Visual breakdown (SVG Chart) -->
+              <div class="chart-section">
+                <h4>📊 예산 분배 비율</h4>
+                <div class="chart-container">
+                  <div class="chart-wrapper">
+                    <svg viewBox="0 0 100 100" class="donut-chart" id="budget-donut">
+                      <!-- Donut slices injected dynamically -->
+                      <circle cx="50" cy="50" r="40" fill="transparent" stroke="#1d1e2b" stroke-width="8"></circle>
+                    </svg>
+                    <div class="donut-center">
+                      <span class="donut-center-title">카테고리</span>
+                    </div>
+                  </div>
+                  <div class="chart-legend" id="budget-legend">
+                    <!-- Legends injected dynamically -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Table -->
+              <div class="table-container">
+                <table class="budget-table">
+                  <thead>
+                    <tr>
+                      <th>구분</th>
+                      <th>항목</th>
+                      <th>상세 구성 내역</th>
+                      <th class="text-right">비용 (KRW)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="budget-table-body">
+                    <!-- Rows injected dynamically -->
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td colspan="3">합계 (VAT 포함)</td>
+                      <td class="text-right highlight-total" id="table-total-value">0원</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+
+            <!-- Panel 3: Asset Tips -->
+            <div class="tab-panel" id="panel-tips">
+              <div class="tips-container">
+                <div class="tips-intro-card">
+                  <span class="intro-icon">💡</span>
+                  <div>
+                    <h4>스마트한 예산 방어 전략</h4>
+                    <p>자산 관리사가 제안하는 여행 스타일 특화 피드백입니다. 혜택을 챙겨 실속 있게 자산을 방어하세요.</p>
+                  </div>
+                </div>
+                <ul class="tips-list" id="asset-tips-list">
+                  <!-- Tips injected dynamically -->
+                </ul>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom Action Buttons -->
+          <div class="result-actions">
+            <button class="btn btn-secondary" id="btn-copy">
+              <span>📋 Markdown으로 복사</span>
+            </button>
+            <button class="btn btn-outline" id="btn-reset">
+              <span>🔄 새로 만들기</span>
+            </button>
+          </div>
+
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Load Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
